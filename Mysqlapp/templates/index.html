@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<a href="/add/" class="btn btn-success mb-3">
+Add Student
+</a>
+
+<table class="table table-bordered table-striped">
+
+<tr>
+
+<th>ID</th>
+<th>Name</th>
+<th>Email</th>
+<th>Mobile</th>
+<th>City</th>
+<th>Action</th>
+
+</tr>
+
+{% for s in students %}
+
+<tr>
+
+<td>{{s.id}}</td>
+<td>{{s.name}}</td>
+<td>{{s.email}}</td>
+<td>{{s.mobile}}</td>
+<td>{{s.city}}</td>
+
+<td>
+
+<a href="/edit/{{s.id}}" class="btn btn-warning btn-sm">
+Edit
+</a>
+
+<a href="/delete/{{s.id}}"
+class="btn btn-danger btn-sm"
+onclick="return confirm('Delete this record?')">
+
+Delete
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}
